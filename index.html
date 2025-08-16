@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徳満大和 - 遊び場クリエイター | コンパス・ページ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #d4af37;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(184, 134, 11, 0.08) 0%, transparent 50%);
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: 
+                linear-gradient(rgba(26, 26, 46, 0.7), rgba(26, 26, 46, 0.7)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="castle" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><rect fill="none" stroke="%23d4af37" stroke-width="0.5" stroke-opacity="0.1" x="10" y="10" width="80" height="80"/></pattern></defs><rect fill="url(%23castle)" width="1000" height="1000"/></svg>');
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #d4af37, #ffd700, #b8860b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: rgba(212, 175, 55, 0.9);
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Game Icons */
+        .game-icons {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .game-icon {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(212, 175, 55, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .game-icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .game-icon:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .game-icon:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
+        .game-icon:nth-child(4) { bottom: 20%; right: 10%; animation-delay: 3s; }
+        .game-icon:nth-child(5) { top: 40%; left: 5%; animation-delay: 4s; }
+        .game-icon:nth-child(6) { top: 60%; right: 8%; animation-delay: 5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .card {
+            background: rgba(26, 26, 46, 0.8);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #d4af37;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(212, 175, 55, 0.8);
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 5px solid #d4af37;
+            padding: 40px;
+            margin: 60px 0;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .quote-section::before {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.3);
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-left: 40px;
+            color: #d4af37;
+        }
+
+        /* Features List */
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .features-list li::before {
+            content: '⚔️';
+            position: absolute;
+            left: 0;
+            top: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(184, 134, 11, 0.1));
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 20px;
+            margin: 60px 0;
+        }
+
+        .cta-section h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll Effects */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">徳満大和</a>
+            <ul class="nav-links">
+                <li><a href="#strengths">強み</a></li>
+                <li><a href="#philosophy">理念</a></li>
+                <li><a href="#strategy">戦略</a></li>
+                <li><a href="#future">未来</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="game-icons">
+            <i class="fas fa-chess-king game-icon"></i>
+            <i class="fas fa-shield-alt game-icon"></i>
+            <i class="fas fa-magic game-icon"></i>
+            <i class="fas fa-crown game-icon"></i>
+            <i class="fas fa-gem game-icon"></i>
+            <i class="fas fa-dragon game-icon"></i>
+        </div>
+        
+        <div class="hero-content">
+            <h1>遊び場クリエイター</h1>
+            <p class="subtitle">プレイヤーとフィールドを創造する冒険の始まり</p>
+            <a href="#strengths" class="cta-button">
+                <i class="fas fa-compass"></i> 冒険を始める
+            </a>
+        </div>
+    </section>
+
+    <section id="strengths" class="section">
+        <div class="container">
+            <h2 class="section-title">徳満さんの真の強み</h2>
+            
+            <div class="quote-section">
+                <p class="quote-text">
+                    自分が作ったフィールドで、好きな人が喜んで遊んでくれるのが嬉しい
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card scroll-fade">
+                    <i class="fas fa-gamepad card-icon"></i>
+                    <h3>フィールド作りの専門家</h3>
+                    <p>プレイヤーとして輝くことよりも、彼らが「輝けるフィールド（場）」を作り続けることにこそ、あなたの最も強力な強みがあります。フィールドは無限に存在し、その可能性も尽きることがありません。</p>
+                </div>
+
+                <div class="card scroll-fade">
+                    <i class="fas fa-heart card-icon"></i>
+                    <h3>純粋な「遊び」の精神</h3>
+                    <p>責任を負うことよりも、プレイヤーが自由に、楽しく、そして時に成長しながら遊べる場を提供することにこそ、あなたの才能があります。この純粋な「遊び」の精神が、ビジネスのキーワードです。</p>
+                </div>
+
+                <div class="card scroll-fade">
+                    <i class="fas fa-eye card-icon"></i>
+                    <h3>「気になるポイント」の宝庫</h3>
+                    <p>あなたが無意識に抱く「気になるポイント」や「こだわり」は、フィールド作りのためのユニークな強みとなります。他の人が見過ごすような「価値ある視点」を持っています。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophy" class="section">
+        <div class="container">
+            <h2 class="section-title">ゲーム思考の活用</h2>
+            
+            <div class="cards-grid">
+                <div class="card scroll-fade">
+                    <i class="fas fa-lightbulb card-icon"></i>
+                    <h3>「光と音」の魔法</h3>
+                    <p><strong>光（AIツールと技術）</strong>：AIツールは、プレイヤーに「ピカン！」と閃きを与える「光」です。Chat GPTやGPTsを使い、驚くような答えや効率的な解決策を提供します。</p>
+                    <p><strong>音（物語と場の空気）</strong>：フィールドの「音」は、その場の空気感や世界観、そして「ストーリー」を意味します。</p>
+                </div>
+
+                <div class="card scroll-fade">
+                    <i class="fas fa-users card-icon"></i>
+                    <h3>プレイヤー選定とフィールドの多様性</h3>
+                    <p>すべてのプレイヤーに同じフィールドが合うわけではありません。彼らが最も輝ける場を選ぶことが重要です。「砂漠」と「水」のフィールドなど、プレイヤーの特性に合わせて環境を調整できます。</p>
+                </div>
+
+                <div class="card scroll-fade">
+                    <i class="fas fa-target card-icon"></i>
+                    <h3>ゲーム設計の核心</h3>
+                    <p>フィールドには、プレイヤーが目指すべき「ゴール」と、それを達成するための「攻略法（つまづきポイントへの対処法）」が必要です。脱出ゲームのように、適切な「ヒント」を提供することが重要です。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategy" class="section">
+        <div class="container">
+            <h2 class="section-title">ビジネス戦略の3ステップ</h2>
+            
+            <div class="cards-grid">
+                <div class="card scroll-fade">
+                    <i class="fas fa-user card-icon"></i>
+                    <h3>ステップ1: 個人活動と仲間作り</h3>
+                    <p>徳満さんが個人で多様な活動を行い、仲間を増やす段階です。あなたの魅力と才能を発信し、共感する人々とのネットワークを構築します。</p>
+                </div>
+
+                <div class="card scroll-fade">
+                    <i class="fas fa-chess-board card-icon"></i>
+                    <h3>ステップ2: フィールド設計と収益化</h3>
+                    <p>プレイヤーを見つけ、フィールドを設計し、顧客を増やし、手数料を得る段階です。「集客力」を持つ仲間と連携し、あなたのフィールドにさらに多くのプレイヤーが集まるようにします。</p>
+                </div>
+
+                <div class="card scroll-fade">
+                    <i class="fas fa-recycle card-icon"></i>
+                    <h3>ステップ3: 循環システムの構築</h3>
+                    <p>フィールドで成長した顧客を再び自身のサービスに戻す仕組みを構築します。1期生が次期では事務局として関わるなど、「他者奉仕」の循環を生み出します。</p>
+                </div>
+            </div>
+
+            <div class="quote-section">
+                <ul class="features-list">
+                    <li><strong>事務局の仕組み化</strong>：AIを活用した教育システムで継続的なサポート体制を構築</li>
+                    <li><strong>「他者奉仕」の循環</strong>：労力の循環を生み出し、持続可能なビジネスモデルを実現</li>
+                    <li><strong>リトリートの自動化</strong>：定期的な開催により、プレイヤーの課題解決をサポート</li>
+                    <li><strong>無限の組み合わせ</strong>：プレイヤーの「型」とフィールドの組み合わせで無限の可能性を創造</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="future" class="section">
+        <div class="container">
+            <h2 class="section-title">陽介さんとの連携と未来展望</h2>
+            
+            <div class="cards-grid">
+                <div class="card scroll-fade">
+                    <i class="fas fa-handshake card-icon"></i>
+                    <h3>パートナーシップの力</h3>
+                    <p>陽介さんとの協力は、あなたの「フィールド作り」をさらに加速させます。彼はプレイヤーが危険な状態にならないよう、フィールドをクリアできるようサポートする役割を果たします。</p>
+                </div>
+
+                <div class="card scroll-fade">
+                    <i class="fas fa-map card-icon"></i>
+                    <h3>「説明書」の作成</h3>
+                    <p>プレイヤーが「固まってからでないと」と立ち止まらないよう、行動を促す「説明書」を準備します。Notionの週刊トラッカーやノーコードアプリなど、最新ツールも活用できます。</p>
+                </div>
+
+                <div class="card scroll-fade">
+                    <i class="fas fa-infinity card-icon"></i>
+                    <h3>無限のゲーム作り</h3>
+                    <p>プレイヤーの「型」を複数作り、フィールドも複数作ることで、その組み合わせは無限大になります。これはまさに、あなたが楽しめる「ゲーム作り」の世界です。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>新たな「遊び場」の創造へ！</h2>
+            <p style="font-size: 1.2rem; margin: 20px 0; color: rgba(212, 175, 55, 0.9);">
+                あなたは「フィールド作り」の専門家として、リアルな世界の「エンターテイメントビジネス」を究極的に目指すことができます。
+            </p>
+            <p style="font-size: 1.1rem; margin: 30px 0; color: rgba(212, 175, 55, 0.8);">
+                「プレイヤーとフィールド」、このシンプルなコンセプトが、あなたにしかできない、無限の可能性を秘めたビジネスの軸となるでしょう。
+            </p>
+            <a href="#" class="cta-button">
+                <i class="fas fa-rocket"></i> 今すぐ冒険を始める
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 徳満大和 - 遊び場クリエイター. すべての権利は留保されています。</p>
+            <p style="margin-top: 10px; color: rgba(212, 175, 55, 0.7);">
+                <i class="fas fa-compass"></i> あなたの「気になるポイント」を羅列し、最高の「遊び場」を設計し、プレイヤーたちが輝く未来を創造していきましょう！
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll-triggered animations
+        const observeElements = () => {
+            const elements = document.querySelectorAll('.scroll-fade');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            elements.forEach(element => observer.observe(element));
+        };
+
+        // Smooth scrolling for navigation links
+        const smoothScroll = () => {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        };
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            observeElements();
+            smoothScroll();
+        });
+
+        // Add floating particles effect
+        const createParticles = () => {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: -1;
+            `;
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 4px;
+                    height: 4px;
+                    background: rgba(212, 175, 55, 0.3);
+                    border-radius: 50%;
+                    animation: floatParticle ${5 + Math.random() * 10}s linear infinite;
+                    left: ${Math.random() * 100}%;
+                    animation-delay: ${Math.random() * 5}s;
+                `;
+                particlesContainer.appendChild(particle);
+            }
+            
+            document.body.appendChild(particlesContainer);
+        };
+
+        // Add CSS animation for particles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatParticle {
+                0% {
+                    transform: translateY(100vh) rotate(0deg);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 1;
+                }
+                90% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Create particles when page loads
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
